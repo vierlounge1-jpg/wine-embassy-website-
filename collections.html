@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collections · Wine Embassy — Curated Collections for Every Wine Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#F5EFE5; --cream-soft:#EDE5D3; --cream-warm:#F9F4EA; --paper:#FAF6ED;
+    --ink:#1A1410; --ink-soft:#3A2F28; --ink-muted:#7A6F62; --ink-faint:#B8AEA0;
+    --wine:#8D0B28; --wine-deep:#5C0718; --wine-bright:#B01E3F; --wine-glow:#E03958;
+    --gold:#B89654; --gold-soft:#D4B87A; --green-ok:#1D5F4F; --blue-pro:#1F4A7A;
+    --line:rgba(26,20,16,.1); --line-soft:rgba(26,20,16,.05);
+    --display:'Inter Tight','Helvetica Neue',sans-serif;
+    --italic:'Instrument Serif',Georgia,serif;
+    --body:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:var(--body);cursor:pointer;border:none;background:none}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.06}
+  h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.035em}
+  h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.03em}
+  h3{font-size:clamp(22px,3vw,30px)}
+  h1 em,h2 em,h3 em,h4 em{font-family:var(--italic);font-style:italic;font-weight:400;color:var(--wine);letter-spacing:-.01em}
+  .kicker-line{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);font-weight:600;margin-bottom:16px;display:inline-flex;align-items:center;gap:10px}
+  .kicker-line::before{content:'';width:24px;height:1px;background:var(--ink-muted)}
+  .lede{font-size:17px;line-height:1.6;color:var(--ink-soft);max-width:580px}
+  .btn-primary{background:var(--wine);color:var(--cream);padding:16px 32px;border-radius:100px;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:.25s}
+  .btn-primary:hover{background:var(--wine-deep);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink);border-radius:100px;padding:15px 30px;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:.25s}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+  .btn-light{border:1px solid rgba(245,239,229,.4);color:var(--cream);border-radius:100px;padding:15px 30px;font-size:14.5px;font-weight:600;display:inline-flex;gap:10px;transition:.25s}
+  .btn-light:hover{background:var(--cream);color:var(--ink)}
+  .trustbar{background:var(--ink);color:var(--cream);padding:10px 32px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+  .trustbar-inner{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .trustbar span{opacity:.75;white-space:nowrap}
+  .nav{border-bottom:1px solid var(--line);padding:20px 32px;position:sticky;top:0;z-index:80;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(245,239,229,.92)}
+  .nav-inner{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .logo{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+  .logo em{font-family:var(--italic);font-style:italic;font-weight:400;letter-spacing:0;color:var(--wine)}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500}
+  .nav-links a{transition:color .2s;padding:4px 0}
+  .nav-links a:hover{color:var(--wine)}
+  .nav-links a.active{color:var(--wine);position:relative}
+  .nav-links a.active::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--wine);border-radius:2px}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .lang-toggle{font-size:12px;letter-spacing:.08em;color:var(--ink-muted);cursor:pointer}
+  .lang-toggle b{color:var(--ink)}
+  .btn-signin{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:100px;font-size:13px;font-weight:600;transition:.25s}
+  .btn-signin:hover{background:var(--wine)}
+  .nav-burger{display:none;font-size:22px;color:var(--ink);line-height:1}
+  .mobile-menu{display:none;flex-direction:column;gap:4px;padding:14px 32px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .mobile-menu a{padding:12px 0;font-weight:600;font-size:16px;border-bottom:1px solid var(--line-soft)}
+  .mobile-menu.open{display:flex}
+  section{padding:90px 32px}
+  .sec-inner{max-width:1280px;margin:0 auto}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 11px;border-radius:100px;border:1px solid var(--line);color:var(--ink-soft);background:var(--cream-warm)}
+
+  /* HERO */
+  .coll-hero{background:radial-gradient(1000px 500px at 85% -20%, rgba(184,150,84,.16), transparent 60%),radial-gradient(700px 400px at 0% 110%, rgba(141,11,40,.08), transparent 55%),var(--cream);padding:100px 32px 80px}
+  .coll-hero .lede{margin:26px 0 36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* BUSINESS NEED */
+  .need{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .need-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .need-card{border:1px solid var(--line);border-radius:20px;padding:30px 26px;background:var(--cream-warm);transition:.25s;display:flex;flex-direction:column;scroll-margin-top:120px}
+  .need-card:hover{transform:translateY(-4px);border-color:var(--wine);box-shadow:0 18px 40px rgba(26,20,16,.08)}
+  .need-card h4{font-size:19px;margin:0 0 14px}
+  .need-list{flex:1;margin-bottom:20px}
+  .need-list span{display:block;font-size:13.5px;color:var(--ink-soft);padding:7px 0;border-bottom:1px dashed var(--line);position:relative;padding-left:16px}
+  .need-list span::before{content:'—';position:absolute;left:0;color:var(--gold)}
+  .need-btn{background:var(--ink);color:var(--cream);border-radius:100px;padding:12px 22px;font-size:13px;font-weight:600;transition:.2s;text-align:center}
+  .need-btn:hover{background:var(--wine)}
+  .need-ico{width:44px;height:44px;border-radius:12px;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+
+  /* FILTER TABS */
+  .coll-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .ftab{font-size:13.5px;font-weight:600;padding:11px 22px;border-radius:100px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);transition:.2s}
+  .ftab:hover{border-color:var(--wine);color:var(--wine)}
+  .ftab.on{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+
+  /* COLLECTION CARDS */
+  .coll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .coll-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column;text-align:left;scroll-margin-top:120px}
+  .coll-card:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(26,20,16,.1);border-color:var(--wine)}
+  .coll-visual{height:150px;display:flex;align-items:flex-end;justify-content:center;gap:8px;background:linear-gradient(160deg,var(--cream-warm),var(--cream-soft))}
+  .v-red{background:linear-gradient(160deg,#F3E6E2,#E8D3CC)}
+  .v-gold{background:linear-gradient(160deg,#F5EEDC,#EADFC2)}
+  .v-green{background:linear-gradient(160deg,#E8EDE4,#D8E0D0)}
+  .v-dark{background:linear-gradient(160deg,#3A2F28,#1A1410)}
+  .v-rose{background:linear-gradient(160deg,#F6E7E4,#EDD2CD)}
+  .v-blue{background:linear-gradient(160deg,#E4E9EF,#CFD9E4)}
+  .coll-body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .coll-cat{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--wine);margin-bottom:10px}
+  .coll-body h4{font-size:19px;margin-bottom:8px;line-height:1.15}
+  .coll-body p{font-size:13.5px;color:var(--ink-muted);line-height:1.55;flex:1}
+  .coll-meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .coll-cta{font-size:13.5px;font-weight:600;color:var(--wine)}
+  .bottles{display:flex;align-items:flex-end;gap:7px;height:100%}
+
+  /* SEASONAL */
+  .seasonal{background:var(--ink);color:var(--cream);padding:80px 32px}
+  .seasonal h2{color:var(--cream)}
+  .seasonal h2 em{color:var(--gold-soft)}
+  .season-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .season-card{border:1px solid rgba(245,239,229,.16);border-radius:16px;padding:24px;transition:.25s;display:block}
+  .season-card:hover{background:rgba(245,239,229,.06);border-color:var(--gold-soft)}
+  .season-tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-soft);margin-bottom:10px}
+  .season-card h4{color:var(--cream);font-size:18px;margin-bottom:6px}
+  .season-card p{font-size:13px;color:rgba(245,239,229,.6)}
+
+  /* DETAIL */
+  .detail{background:var(--cream-soft);scroll-margin-top:90px}
+  .detail-hero{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;margin-bottom:18px}
+  .detail-hero h2{font-size:clamp(30px,3.6vw,46px)}
+  .dh-meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+  .dh-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .dh-visual{display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:220px;border-radius:18px;padding:20px}
+  .detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .d-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px}
+  .d-panel h4{font-size:20px;margin-bottom:18px}
+  .d-panel h4 em{font-size:inherit}
+  .why-list span{display:block;font-size:14px;color:var(--ink-soft);padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);position:relative}
+  .why-list span::before{content:'✓';position:absolute;left:0;color:var(--green-ok);font-weight:700}
+  .setup{border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px;background:var(--cream-warm)}
+  .setup h5{font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .setup ul{list-style:none;font-size:13px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px}
+  .setup ul li{background:var(--paper);border:1px solid var(--line);border-radius:100px;padding:4px 12px}
+  .setup-btn{background:var(--wine);color:var(--cream);border-radius:100px;padding:8px 16px;font-size:12px;font-weight:600;white-space:nowrap;transition:.2s}
+  .setup-btn:hover{background:var(--wine-deep)}
+  .d-grid-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:36px 0 22px;flex-wrap:wrap}
+  .wine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .wine-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 18px;transition:.25s;display:flex;flex-direction:column}
+  .wine-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,20,16,.1);border-color:var(--gold)}
+  .wine-img{height:150px;border-radius:12px;position:relative;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(165deg,#F0E2DC,#E3CCC2);margin-bottom:14px;overflow:hidden}
+  .wine-img.t-white{background:linear-gradient(165deg,#F3EFDD,#E9E0C1)}
+  .wine-img.t-sparkling{background:linear-gradient(165deg,#EFEADB,#DFD4AE)}
+  .wine-img.t-rose{background:linear-gradient(165deg,#F6E7E4,#EDD2CD)}
+  .wine-img.t-sweet{background:linear-gradient(165deg,#F1E7D2,#E3D0A6)}
+  .wine-score{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:12.5px}
+  .wine-origin{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);font-weight:600;margin-bottom:5px}
+  .wine-name{font-family:var(--display);font-size:17px;font-weight:500;line-height:1.2;margin-bottom:3px}
+  .wine-name em{font-family:var(--italic);font-style:italic;font-weight:400;color:var(--wine)}
+  .wine-subname{font-size:12px;color:var(--ink-muted);margin-bottom:10px}
+  .wine-tier{font-size:12px;color:var(--ink-soft);margin:auto 0 12px}
+  .wine-tier b{font-weight:600;color:var(--ink)}
+  .wine-foot{display:flex;gap:8px}
+  .wine-cta-main{flex:1;border:1px solid var(--ink);border-radius:100px;padding:9px 0;font-size:12px;font-weight:600;transition:.2s;color:var(--ink);text-align:center}
+  .wine-cta-main:hover{background:var(--ink);color:var(--cream)}
+  .wine-cta-alt{width:38px;border-radius:100px;background:var(--wine);color:var(--cream);font-size:15px;font-weight:600;transition:.2s}
+  .wine-cta-alt:hover{background:var(--wine-deep)}
+  .alt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .alt-cell{background:var(--cream-warm);border:1px dashed var(--line);border-radius:14px;padding:18px;font-size:13px;color:var(--ink-soft)}
+  .alt-cell b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px;font-size:13.5px}
+  .rel-row{display:flex;gap:12px;flex-wrap:wrap}
+  .rel-pill{border:1px solid var(--line);background:var(--paper);border-radius:100px;padding:12px 22px;font-size:13.5px;font-weight:600;color:var(--ink-soft);transition:.2s}
+  .rel-pill:hover{border-color:var(--wine);color:var(--wine)}
+  .d-final{background:var(--wine-deep);border-radius:20px;color:var(--cream);text-align:center;padding:56px 32px;margin-top:18px}
+  .d-final h3{color:var(--cream);margin-bottom:10px}
+  .d-final h3 em{color:var(--gold-soft)}
+  .d-final p{color:rgba(245,239,229,.72);margin-bottom:28px;font-size:15px}
+
+  /* CTA + FOOTER + RFQ */
+  .cta-band{background:radial-gradient(900px 400px at 50% -20%, rgba(224,57,88,.35), transparent 60%),var(--wine-deep);color:var(--cream);text-align:center;padding:100px 32px}
+  .cta-band h2{color:var(--cream);max-width:760px;margin:0 auto 20px}
+  .cta-band h2 em{color:var(--gold-soft)}
+  .cta-band p{color:rgba(245,239,229,.75);max-width:560px;margin:0 auto 40px;font-size:16px}
+  .cta-band .btn-primary{background:var(--cream);color:var(--wine-deep)}
+  .cta-band .btn-primary:hover{background:#fff}
+  .footer{background:var(--ink);color:var(--cream);padding:80px 32px 36px}
+  .footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:40px}
+  .footer .logo{color:var(--cream);margin-bottom:16px;display:block}
+  .f-brand p{font-size:13.5px;color:rgba(245,239,229,.55);line-height:1.65;max-width:280px}
+  .f-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;margin-bottom:18px}
+  .f-col a{display:block;font-size:13.5px;color:rgba(245,239,229,.65);padding:5px 0;transition:.2s}
+  .f-col a:hover{color:var(--cream)}
+  .f-col p{font-size:13.5px;color:rgba(245,239,229,.65);padding:5px 0;line-height:1.55}
+  .footer-bot{max-width:1280px;margin:56px auto 0;padding-top:26px;border-top:1px solid rgba(245,239,229,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(245,239,229,.4)}
+  .rfq-fab{position:fixed;right:24px;bottom:24px;z-index:120;background:var(--ink);color:var(--cream);border-radius:100px;padding:15px 24px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(26,20,16,.3);transition:.25s}
+  .rfq-fab:hover{background:var(--wine)}
+  .rfq-count{background:var(--wine-bright);border-radius:100px;padding:2px 10px;font-size:12.5px}
+  .rfq-panel{position:fixed;right:24px;bottom:88px;width:min(360px,calc(100vw - 48px));background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 70px rgba(26,20,16,.28);padding:24px;display:none;z-index:125}
+  .rfq-panel.open{display:block}
+  .rfq-panel h4{font-size:17px;margin-bottom:4px}
+  .rfq-panel .rfq-sub{font-size:12.5px;color:var(--ink-muted);margin-bottom:16px}
+  .rfq-items{max-height:240px;overflow-y:auto;margin-bottom:16px}
+  .rfq-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+  .rfq-item button{color:var(--wine);font-size:15px;font-weight:700;padding:2px 6px}
+  .rfq-empty{font-size:13px;color:var(--ink-muted);padding:14px 0}
+  .rfq-send{width:100%;background:var(--wine);color:var(--cream);border-radius:100px;padding:13px 0;font-weight:600;font-size:14px;transition:.2s}
+  .rfq-send:hover{background:var(--wine-deep)}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--cream);padding:13px 26px;border-radius:100px;font-size:13.5px;font-weight:500;z-index:200;opacity:0;transition:.35s;pointer-events:none}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  @media (max-width:1080px){
+    .need-grid,.coll-grid,.season-row,.alt-row{grid-template-columns:repeat(2,1fr)}
+    .wine-grid{grid-template-columns:repeat(2,1fr)}
+    .detail-hero,.detail-cols{grid-template-columns:1fr}
+    .footer-inner{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    section{padding:60px 20px}
+    .need-grid,.coll-grid,.season-row,.wine-grid,.alt-row{grid-template-columns:1fr}
+    .nav-links{display:none}.nav-burger{display:block}.btn-signin{display:none}.trustbar{display:none}
+    .detail-hero{padding:28px}
+  }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="trustbar"><div class="trustbar-inner">
+  <span>14 năm kinh nghiệm · từ 2012</span><span>243 SKU chọn lọc</span><span>106 wines 90+ điểm</span><span>3 showroom HCMC &amp; Hà Nội</span><span>Giao toàn quốc</span>
+</div></div>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">Wine <em>Embassy</em></a>
+  <div class="nav-links">
+    <a href="portfolio.html">Portfolio</a>
+    <a href="collections.html" class="active">Collections</a>
+    <a href="services.html">Services</a>
+    <a href="our-story.html">Our Story</a>
+  </div>
+  <div class="nav-cta">
+    <span class="lang-toggle"><b>VI</b> · EN</span>
+    <a class="btn-signin" href="services.html#consultation-form">Đặt lịch tư vấn</a>
+    <button type="button" class="nav-burger" id="navBurger">☰</button>
+  </div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="portfolio.html">Portfolio</a><a href="collections.html">Collections</a><a href="services.html">Services</a><a href="our-story.html">Our Story</a>
+</div>
+
+<!-- HERO -->
+<header class="coll-hero">
+  <div class="sec-inner">
+    <div class="kicker-line">— Curated Collections</div>
+    <h1>Curated Collections for<br>Every <em>Wine Program</em></h1>
+    <p class="lede">Danh mục rượu được Wine Embassy tuyển chọn theo mô hình kinh doanh, phong cách phục vụ, phân khúc và từng dịp sử dụng. Bạn không cần duyệt 243 SKU — chỉ cần chọn đúng nhu cầu.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#collections-grid">Explore Collections <span>→</span></a>
+      <a class="btn-ghost" href="services.html#consultation-form">Get a Custom Selection</a>
+    </div>
+  </div>
+</header>
+
+<!-- BUSINESS NEED -->
+<section class="need">
+  <div class="sec-inner">
+    <div class="kicker-line">— Bắt đầu từ nhu cầu kinh doanh</div>
+    <h2>Bạn đang cần gì cho<br><em>mô hình</em> của mình?</h2>
+    <div class="need-grid" style="margin-top:44px">
+      <div class="need-card" id="for-horeca">
+        <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-4h4v4"/></svg></div>
+        <h4>For Restaurants &amp; Hotels</h4>
+        <div class="need-list">
+          <span>By-the-Glass Selection</span>
+          <span>Food Pairing Collection</span>
+          <span>HORECA Fast-Movers</span>
+          <span>Banquet &amp; Hotel Selection</span>
+        </div>
+        <button type="button" class="need-btn" onclick="filterAud('horeca')">View HORECA Collections →</button>
+      </div>
+      <div class="need-card" id="for-bar">
+        <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 22h8M12 15v7M5 3h14l-7 9-7-9z"/></svg></div>
+        <h4>For Wine Bars &amp; Lounges</h4>
+        <div class="need-list">
+          <span>Premium By-the-Glass</span>
+          <span>Champagne &amp; Sparkling</span>
+          <span>Boutique &amp; Hidden Gems</span>
+          <span>Sommelier Selection</span>
+        </div>
+        <button type="button" class="need-btn" onclick="filterAud('bar')">View Bar Collections →</button>
+      </div>
+      <div class="need-card" id="for-retail">
+        <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 13h-13L4 7zM8 7a4 4 0 0 1 8 0"/></svg></div>
+        <h4>For Retailers</h4>
+        <div class="need-list">
+          <span>Retail Fast-Movers</span>
+          <span>Accessible Premium</span>
+          <span>Recognisable Labels</span>
+          <span>Seasonal Promotion</span>
+        </div>
+        <button type="button" class="need-btn" onclick="filterAud('retail')">View Retail Collections →</button>
+      </div>
+      <div class="need-card" id="for-corporate">
+        <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h4>For Corporate &amp; Events</h4>
+        <div class="need-list">
+          <span>Corporate Gift</span>
+          <span>Event Volume</span>
+          <span>Champagne &amp; Celebration</span>
+          <span>VIP Gift Selection</span>
+        </div>
+        <button type="button" class="need-btn" onclick="filterAud('corporate')">View Corporate Collections →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALWAYS-ON COLLECTIONS -->
+<section id="collections-grid">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div>
+        <div class="kicker-line">— Tầng 1 · Always-on</div>
+        <h2>8 Collections <em>luôn sẵn sàng</em></h2>
+      </div>
+    </div>
+    <div class="coll-filter" id="collFilter">
+      <button type="button" class="ftab on" data-aud="all">Tất cả</button>
+      <button type="button" class="ftab" data-aud="horeca">Restaurants &amp; Hotels</button>
+      <button type="button" class="ftab" data-aud="bar">Wine Bars</button>
+      <button type="button" class="ftab" data-aud="retail">Retailers</button>
+      <button type="button" class="ftab" data-aud="corporate">Corporate &amp; Events</button>
+    </div>
+    <div class="coll-grid" id="collGrid"></div>
+  </div>
+</section>
+
+<!-- SEASONAL -->
+<section class="seasonal">
+  <div class="sec-inner">
+    <div class="kicker-line" style="color:rgba(245,239,229,.5)">— Tầng 2 · Seasonal &amp; Campaign</div>
+    <h2>Collections <em>theo mùa</em> &amp; chiến dịch</h2>
+    <div class="season-row">
+      <a class="season-card" href="services.html#consultation-form"><div class="season-tag">Summer 2026</div><h4>Summer White Selection</h4><p>Vang trắng &amp; rosé giải nhiệt cho menu hè và pool bar.</p></a>
+      <a class="season-card" href="services.html#consultation-form"><div class="season-tag">Festive</div><h4>Festive Champagne</h4><p>Champagne &amp; sparkling cho mùa lễ hội cuối năm.</p></a>
+      <a class="season-card" href="services.html#consultation-form"><div class="season-tag">Tết 2027</div><h4>Tết Corporate Gift</h4><p>Set quà Tết doanh nghiệp — đặt sớm để giữ allocation.</p></a>
+      <a class="season-card" href="services.html#consultation-form"><div class="season-tag">Campaign</div><h4>Italian Wine Month</h4><p>Tháng vang Ý: featured bottles và wine dinner đi kèm.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION DETAIL -->
+<section class="detail" id="detail">
+  <div class="sec-inner" id="detailContent"></div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <h2>Need a collection designed around your <em>menu, guests and budget</em>?</h2>
+  <p>Gửi brief — Wine Embassy sẽ biên tập một selection riêng cho mô hình của bạn, kèm setup đề xuất và lịch tasting.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a class="btn-primary" href="services.html#consultation-form">Request a Custom Selection <span>→</span></a>
+    <a class="btn-light" href="portfolio.html">Tự khám phá Portfolio</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <a class="logo" href="index.html">Wine <em>Embassy</em></a>
+      <p>Nền tảng rượu vang B2B cho HORECA, retailer, corporate &amp; event tại Việt Nam. Một phần của hệ sinh thái Vier Fine Wines.</p>
+    </div>
+    <div class="f-col"><h5>Khám phá</h5>
+      <a href="portfolio.html">Portfolio</a><a href="collections.html">Collections</a><a href="services.html">Services</a><a href="our-story.html">Our Story</a>
+    </div>
+    <div class="f-col"><h5>Collections</h5>
+      <a href="#c-btg" onclick="openColl('btg')">By-the-Glass</a><a href="#c-champagne" onclick="openColl('champagne')">Champagne &amp; Celebration</a><a href="#c-gift" onclick="openColl('gift')">Corporate Gift</a><a href="#c-italian" onclick="openColl('italian')">Italian Portfolio</a>
+    </div>
+    <div class="f-col"><h5>Services</h5>
+      <a href="services.html#svc-winelist">Wine List Consulting</a><a href="services.html#svc-pairing">Menu Pairing</a><a href="services.html#svc-training">Staff Training</a><a href="services.html#svc-gift">Corporate Gifting</a>
+    </div>
+    <div class="f-col"><h5>Liên hệ</h5>
+      <p>Showroom TP.HCM — Quận 1 &amp; Quận 7</p><p>Showroom Hà Nội — Hoàn Kiếm</p><p>b2b@wineembassy.vn</p><p>T2–T7 · 9:00–18:00</p>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 Wine Embassy · Vier Group. All rights reserved.</span>
+    <span>Uống có trách nhiệm. Sản phẩm dành cho người trên 18 tuổi.</span>
+  </div>
+</footer>
+
+<!-- TASTING LIST -->
+<button type="button" class="rfq-fab" id="rfqFab">Tasting <span class="rfq-count" id="rfqCount">0</span></button>
+<div class="rfq-panel" id="rfqPanel">
+  <h4>Tasting list</h4>
+  <div class="rfq-sub">Các SKU bạn muốn tasting thử</div>
+  <div class="rfq-items" id="rfqItems"></div>
+  <button type="button" class="rfq-send" id="rfqSend">Đặt lịch tasting →</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ SHARED RFQ ============ */
+const RFQ = {
+  key:'we_rfq',
+  read(){ try{ const tasting=JSON.parse(localStorage.getItem('we_tasting_selection')||'[]'); return Array.isArray(tasting)?tasting.map(item=>item.name).filter(Boolean):[] }catch(e){ return window.__rfq||[] } },
+  write(l){ try{ localStorage.setItem(this.key, JSON.stringify(l)); const tasting=l.map(name=>({id:name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''),name,origin:'Curated Collection'})); localStorage.setItem('we_tasting_selection',JSON.stringify(tasting)); window.dispatchEvent(new CustomEvent('we:tasting-updated',{detail:tasting})) }catch(e){ window.__rfq=l } this.render() },
+  add(name){ const l=this.read(); if(!l.includes(name)){ l.push(name); this.write(l); toast('Đã thêm "'+name+'" vào tasting list') } else { toast('"'+name+'" đã có trong tasting list') } },
+  addMany(names,label){ const l=this.read(); let n=0; names.forEach(x=>{ if(!l.includes(x)){ l.push(x); n++ } }); this.write(l); toast(n?('Đã thêm '+label+' ('+n+' SKU) vào tasting list'):'Các SKU của setup này đã có trong tasting list') },
+  remove(name){ this.write(this.read().filter(x=>x!==name)) },
+  render(){
+    const l=this.read();
+    document.getElementById('rfqCount').textContent=l.length;
+    document.getElementById('rfqItems').innerHTML = l.length ? l.map(n=>`<div class="rfq-item"><span>${n}</span><button type="button" onclick="RFQ.remove('${n.replace(/'/g,"\\'")}')">✕</button></div>`).join('') : '<div class="rfq-empty">Chưa có SKU nào.</div>';
+  }
+};
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400) }
+document.getElementById('rfqFab').onclick=()=>document.getElementById('rfqPanel').classList.toggle('open');
+document.getElementById('rfqSend').onclick=()=>{ const l=RFQ.read(); if(!l.length){ toast('Tasting list đang trống'); return } const tasting=l.map(name=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,origin:'Curated Collection'})); try{localStorage.setItem('we_tasting_selection',JSON.stringify(tasting))}catch(e){} location.href='services.html#consultation-form' };
+document.getElementById('navBurger').onclick=()=>document.getElementById('mobileMenu').classList.toggle('open');
+
+/* ============ WINE MINI DB ============ */
+const W = {
+  'papale-oro':{name:'Papale Linea Oro',disp:'Papale <em>Linea Oro</em>',origin:'Italy · Puglia',sub:'Primitivo · Varvaglione 1921',type:'',tier:'Premium',score:92},
+  'cloudy-bay':{name:'Cloudy Bay Sauvignon Blanc',disp:'Cloudy Bay <em>Sauvignon Blanc</em>',origin:'New Zealand · Marlborough',sub:'Sauvignon Blanc · Cloudy Bay',type:'t-white',tier:'Premium',score:89},
+  'gosset-gr':{name:'Gosset Grande Réserve',disp:'Gosset <em>Grande Réserve</em>',origin:'France · Champagne',sub:'Brut NV · Champagne Gosset',type:'t-sparkling',tier:'Fine wine',score:95},
+  'whispering':{name:'Whispering Angel',disp:'Whispering Angel',origin:'France · Provence',sub:"Rosé · Caves d'Esclans",type:'t-rose',tier:'Accessible Premium',score:91},
+  'paralupi':{name:'Paralupi Appassimento',disp:'Paralupi <em>Appassimento</em>',origin:'Italy · Veneto',sub:'Corvina blend · Pasqua',type:'',tier:'Accessible Premium',score:88},
+  'luis-canas':{name:'Luis Cañas Reserva',disp:'Luis Cañas <em>Reserva</em>',origin:'Spain · Rioja',sub:'Tempranillo · 2018',type:'',tier:'Premium',score:94},
+  'primadonna':{name:'Primadonna Chardonnay',disp:'Primadonna <em>Chardonnay</em>',origin:'Italy · Puglia',sub:'Chardonnay · Varvaglione 1921',type:'t-white',tier:'Accessible Premium',score:87},
+  'barolo':{name:'Enzo Bartoli Barolo',disp:'Enzo Bartoli <em>Barolo</em>',origin:'Italy · Piemonte',sub:'Nebbiolo · 2017',type:'',tier:'Fine wine',score:96},
+  'v1':{name:'V1 Primitivo di Manduria',disp:'V1 <em>Primitivo di Manduria</em>',origin:'Italy · Puglia',sub:'Primitivo · Varvaglione 1921',type:'',tier:'Premium',score:90},
+  'v2':{name:'V2 Primitivo del Salento',disp:'V2 <em>Primitivo del Salento</em>',origin:'Italy · Puglia',sub:'Primitivo · Varvaglione 1921',type:'',tier:'Entry',score:86},
+  '12emezzo':{name:'12 e Mezzo Malvasia Nera',disp:'12 e Mezzo <em>Malvasia Nera</em>',origin:'Italy · Puglia',sub:'Malvasia Nera · Organic',type:'',tier:'Entry',score:87},
+  'villa-sandi':{name:'Villa Sandi Prosecco DOC',disp:'Villa Sandi <em>Prosecco</em>',origin:'Italy · Veneto',sub:'Glera · Brut NV',type:'t-sparkling',tier:'Entry',score:86},
+  'grand-tokaj':{name:'Grand Tokaj 5 Puttonyos',disp:'Grand Tokaj <em>5 Puttonyos</em>',origin:'Hungary · Tokaj',sub:'Furmint · 2017',type:'t-sweet',tier:'Fine wine',score:93},
+  'gosset-rose':{name:'Gosset Grand Rosé',disp:'Gosset <em>Grand Rosé</em>',origin:'France · Champagne',sub:'Rosé Brut NV · Gosset',type:'t-sparkling',tier:'Fine wine',score:94},
+  'doppio':{name:'Doppio Passo Primitivo',disp:'Doppio Passo <em>Primitivo</em>',origin:'Italy · Puglia',sub:'Primitivo · CVB',type:'',tier:'Entry',score:85},
+  'vs-pinot':{name:'Villa Sandi Pinot Grigio',disp:'Villa Sandi <em>Pinot Grigio</em>',origin:'Italy · Veneto',sub:'Pinot Grigio · 2023',type:'t-white',tier:'Entry',score:85},
+};
+
+/* ============ COLLECTIONS DATA ============ */
+const COLLS = [
+  {id:'btg', anchor:'c-btg', name:'By-the-Glass Selection', cat:'HORECA · Bar', aud:['horeca','bar'], visual:'v-red',
+   desc:'Vang đỏ, trắng và sparkling linh hoạt cho nhà hàng, wine bar và hospitality program — cấu trúc phù hợp bán theo ly.',
+   count:'18 wines', seg:'Entry → Accessible Premium', cta:'Build a By-the-Glass List',
+   concept:'Đa dạng nhưng tinh gọn: đủ đỏ – trắng – sparkling để phủ toàn bộ menu mà không tồn kho nặng.',
+   forWho:'Nhà hàng · Wine bar · Khách sạn · Casual dining',
+   why:['Đa dạng nhưng không quá nhiều SKU','Đủ vang đỏ, vang trắng và sparkling','Dễ kết hợp với menu','Dễ giới thiệu với khách','Có thể xây thành flight tasting'],
+   setups:[
+     {n:'Starter Setup', items:['2 white wines','2 red wines','1 sparkling','1 rosé'], skus:['vs-pinot','primadonna','v2','paralupi','villa-sandi','whispering']},
+     {n:'Expanded Setup', items:['3 white','3 red','2 sparkling','1 rosé','1 premium rotating'], skus:['vs-pinot','primadonna','cloudy-bay','v2','paralupi','luis-canas','villa-sandi','gosset-gr','whispering','papale-oro']}
+   ],
+   skus:['vs-pinot','primadonna','cloudy-bay','v2','paralupi','villa-sandi','whispering','luis-canas'],
+   rel:[['Wine List Consulting','services.html#svc-winelist'],['Staff Training','services.html#svc-training'],['Sample Kit','services.html#svc-sample']]},
+  {id:'fastmovers', anchor:'c-fastmovers', name:'HORECA Fast-Movers', cat:'HORECA · Retail', aud:['horeca','retail'], visual:'v-gold',
+   desc:'Sản phẩm dễ tiếp cận, xoay vòng tốt — kèm gợi ý phong cách nhà hàng, món ăn phù hợp và số lượng nhập đề xuất.',
+   count:'22 wines', seg:'Entry → Accessible Premium', cta:'Request HORECA Quote',
+   concept:'Danh sách "bán được ngay": phân khúc dễ tiếp cận, khả năng xoay vòng đã được chứng minh tại thị trường Việt Nam.',
+   forWho:'Casual dining · Bistro · Hotel F&B · Retailer',
+   why:['Xoay vòng nhanh, ít rủi ro tồn kho','Phân khúc dễ tiếp cận cho số đông thực khách','Phù hợp cả bán chai lẫn bán ly','Có khoảng số lượng nhập đề xuất theo mô hình'],
+   setups:[
+     {n:'Casual Core (6 SKU)', items:['2 red','2 white','1 sparkling','1 rosé'], skus:['v2','doppio','vs-pinot','primadonna','villa-sandi','whispering']},
+     {n:'Hotel F&B (8 SKU)', items:['3 red','3 white','2 sparkling'], skus:['v2','paralupi','doppio','vs-pinot','primadonna','cloudy-bay','villa-sandi','gosset-gr']}
+   ],
+   skus:['v2','doppio','12emezzo','paralupi','vs-pinot','primadonna','villa-sandi'],
+   rel:[['Wine List Consulting','services.html#svc-winelist'],['Re-order Support','services.html#svc-reorder']]},
+  {id:'pairing', anchor:'c-pairing', name:'Fine Dining & Pairing', cat:'Fine dining', aud:['horeca','bar'], visual:'v-dark',
+   desc:'Tuyển chọn theo course cho fine dining, chef table, set menu và wine dinner — từ welcome sparkling đến sweet wine.',
+   count:'16 wines', seg:'Premium → Fine wine', cta:'Submit Menu for Pairing',
+   concept:'Nhóm theo course: welcome sparkling → white cho seafood → red cho main → sweet cho dessert.',
+   forWho:'Fine dining · Chef table · Set menu · Wine dinner',
+   why:['Nhóm sẵn theo course, ráp thẳng vào set menu','Có điểm số quốc tế hỗ trợ storytelling','Đủ chiều sâu cho khách sành','Kèm technical sheet và gợi ý phục vụ'],
+   setups:[
+     {n:'Set Menu 4 Courses', items:['Welcome sparkling','White for seafood','Red for main','Sweet for dessert'], skus:['gosset-gr','cloudy-bay','luis-canas','grand-tokaj']},
+     {n:'Chef Table Premium', items:['Champagne','Premium white','2 premium red','Sweet finale'], skus:['gosset-rose','cloudy-bay','papale-oro','barolo','grand-tokaj']}
+   ],
+   skus:['gosset-gr','gosset-rose','cloudy-bay','luis-canas','papale-oro','barolo','grand-tokaj'],
+   rel:[['Menu Pairing Service','services.html#svc-pairing'],['Wine Dinner Co-hosting','services.html#svc-event']]},
+  {id:'champagne', anchor:'c-champagne', name:'Champagne & Celebration', cat:'Event · Celebration', aud:['bar','corporate','horeca'], visual:'v-gold',
+   desc:'Champagne, Prosecco, Cava, Méthode Traditionnelle và premium vintage sparkling cho khai trương, wedding và VIP event.',
+   count:'24 wines', seg:'Entry → Fine wine', cta:'Plan a Celebration Selection',
+   concept:'Từ welcome toast số lượng lớn đến Champagne allocation cho VIP — một collection phủ mọi loại celebration.',
+   forWho:'Khai trương · Wedding · Corporate dinner · VIP event',
+   why:['Phủ đủ dải: Prosecco → Cava → Champagne → vintage','Tính toán theo số khách và số lượt rót','Có phương án welcome + toast + VIP riêng','Hỗ trợ giao gấp cho event'],
+   setups:[
+     {n:'Event 100 khách', items:['Welcome Prosecco','Toast Champagne','VIP table'], skus:['villa-sandi','gosset-gr','gosset-rose']},
+     {n:'Wedding Package', items:['Welcome sparkling','Rosé','Toast Champagne'], skus:['villa-sandi','whispering','gosset-gr']}
+   ],
+   skus:['villa-sandi','gosset-gr','gosset-rose','whispering'],
+   rel:[['Event Support','services.html#svc-event'],['Corporate Gifting','services.html#svc-gift']]},
+  {id:'gift', anchor:'c-gift', name:'Corporate Gift Collection', cat:'Corporate', aud:['corporate'], visual:'v-green',
+   desc:'Set quà doanh nghiệp theo 4 hạng — Essential, Signature, Prestige và VIP — kèm hộp quà, đóng gói và giao nhiều địa điểm.',
+   count:'32 sets', seg:'Essential → VIP · Limited Edition', cta:'Request Gift Proposal',
+   concept:'Chọn theo hạng quà thay vì chọn từng chai: mỗi hạng đã được ráp sẵn chai rượu, hộp quà và phương án đóng gói.',
+   forWho:'Quà Tết · Quà đối tác · Quà nhân viên · VIP gift',
+   why:['4 hạng quà rõ ràng, dễ duyệt ngân sách','Hộp quà có sẵn, đóng gói theo nhận diện thương hiệu','Giao một hoặc nhiều địa điểm toàn quốc','Có Limited Edition cho VIP'],
+   setups:[
+     {n:'Hạng Essential', items:['1 chai + hộp quà chuẩn'], skus:['12emezzo','doppio']},
+     {n:'Hạng Signature', items:['1–2 chai + hộp quà cứng'], skus:['papale-oro','luis-canas']},
+     {n:'Hạng Prestige & VIP', items:['Champagne / fine wine + hộp gỗ'], skus:['gosset-gr','barolo','grand-tokaj']}
+   ],
+   skus:['12emezzo','papale-oro','luis-canas','gosset-gr','barolo','grand-tokaj'],
+   rel:[['Corporate Gift Consultation','services.html#svc-gift'],['Packaging & Delivery','services.html#svc-gift']]},
+  {id:'italian', anchor:'c-italian', name:'Italian Portfolio', cat:'Signature', aud:['horeca','bar','retail'], visual:'v-red',
+   desc:'Thế mạnh của hệ sinh thái Vier Fine Wines — Puglia, Piemonte, Veneto, Sicily; từ Primitivo, Negroamaro đến Nebbiolo.',
+   count:'68 wines', seg:'4 vùng · 9 giống nho', cta:'Explore Italian Wines',
+   concept:'Khám phá theo vùng (Puglia, Piemonte, Veneto, Sicily) hoặc theo giống nho (Primitivo, Negroamaro, Susumaniello, Barbera, Nebbiolo, Pinot Grigio).',
+   forWho:'Nhà hàng Ý · Fine dining · Wine bar · Retailer',
+   why:['Quan hệ trực tiếp với nhà vang qua Vier Fine Wines','Câu chuyện vùng đất và gia đình làm vang','Dải sản phẩm đủ từ entry đến Barolo','Kèm tài liệu đào tạo cho đội ngũ'],
+   setups:[
+     {n:'Trattoria Set', items:['Primitivo','Malvasia','Pinot Grigio','Prosecco'], skus:['v2','12emezzo','vs-pinot','villa-sandi']},
+     {n:'Ristorante Fine', items:['Manduria DOP','Appassimento','Chardonnay','Barolo'], skus:['papale-oro','paralupi','primadonna','barolo']}
+   ],
+   skus:['papale-oro','v1','v2','12emezzo','paralupi','primadonna','villa-sandi','vs-pinot','barolo'],
+   rel:[['Italian Wine Tasting','services.html#svc-event'],['Staff Training','services.html#svc-training']]},
+  {id:'boutique', anchor:'c-boutique', name:'Organic & Boutique Selection', cat:'Boutique', aud:['bar','retail'], visual:'v-green',
+   desc:'Organic certification, sustainable production, boutique winery, single vineyard, old vines và limited vintage.',
+   count:'14 wines', seg:'Accessible → Premium', cta:'Discover Boutique Wines',
+   concept:'Dành cho wine list muốn khác biệt: những chai có chứng nhận organic hoặc đến từ nhà vang boutique sản lượng nhỏ.',
+   forWho:'Wine bar · Concept restaurant · Retailer cao cấp',
+   why:['Câu chuyện bền vững để kể với khách','Khác biệt hoá wine list khỏi các nhãn đại trà','Old vines & single vineyard có chiều sâu','Sản lượng nhỏ — cảm giác độc quyền'],
+   setups:[
+     {n:'Green Flight', items:['Organic red','Organic white','Boutique sparkling'], skus:['12emezzo','vs-pinot','villa-sandi']}
+   ],
+   skus:['12emezzo','v1','paralupi','vs-pinot'],
+   rel:[['Sample Kit','services.html#svc-sample'],['Sommelier Consultation','services.html#svc-winelist']]},
+  {id:'rare', anchor:'c-rare', name:'Fine & Rare', cat:'Private · VIP', aud:['corporate','bar'], visual:'v-dark',
+   desc:'Premium restaurant, private client, VIP gifting và collector — allocation giới hạn, tư vấn riêng, không niêm yết công khai.',
+   count:'12 wines', seg:'By allocation only', cta:'Request Private Consultation',
+   concept:'Danh mục không công bố đầy đủ trên website. Làm việc trực tiếp với private consultant để nhận allocation.',
+   forWho:'Premium restaurant · Private client · Collector',
+   why:['Allocation giới hạn theo quan hệ nhà vang','Tư vấn riêng 1-1, bảo mật','Contact for quotation — không niêm yết','Ưu tiên đối tác dài hạn'],
+   setups:[
+     {n:'Collector Trio', items:['Barolo','Vintage Champagne','Tokaji Aszú'], skus:['barolo','gosset-rose','grand-tokaj']}
+   ],
+   skus:['barolo','gosset-gr','gosset-rose','grand-tokaj'],
+   rel:[['Private Consultation','services.html#consultation-form'],['VIP Gifting','services.html#svc-gift']]},
+];
+
+/* ============ RENDER CARDS ============ */
+const bottleSvg=(h,c)=>`<svg width="26" height="${h}" viewBox="0 0 26 ${h}"><path d="M9 0h8v${Math.round(h*.23)}c0 6 6 8 6 ${Math.round(h*.15)}v${Math.round(h*.56)}a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V${Math.round(h*.38)}c0-${Math.round(h*.07)} 6-${Math.round(h*.09)} 6-${Math.round(h*.15)}V0z" fill="${c}"/></svg>`;
+const PALETTES={'v-red':['#5C0718','#B89654','#8D0B28'],'v-gold':['#3A2F28','#B89654','#8D0B28'],'v-green':['#1D5F4F','#8D0B28','#B89654'],'v-dark':['#D4B87A','#B01E3F','#E03958'],'v-rose':['#E03958','#B89654','#8D0B28'],'v-blue':['#1F4A7A','#8D0B28','#B89654']};
+let audState='all';
+function renderColls(){
+  const list=COLLS.filter(c=>audState==='all'||c.aud.includes(audState));
+  document.getElementById('collGrid').innerHTML=list.map(c=>{
+    const p=PALETTES[c.visual];
+    return `<button type="button" class="coll-card" id="${c.anchor}" onclick="openColl('${c.id}')">
+      <div class="coll-visual ${c.visual}"><div class="bottles">${bottleSvg(104,p[0])}${bottleSvg(92,p[1])}${bottleSvg(110,p[2])}</div></div>
+      <div class="coll-body">
+        <div class="coll-cat">${c.cat}</div>
+        <h4>${c.name}</h4>
+        <p>${c.desc}</p>
+        <div class="coll-meta"><span class="chip">${c.count}</span><span class="chip">${c.seg}</span></div>
+        <span class="coll-cta">${c.cta} →</span>
+      </div>
+    </button>`}).join('');
+}
+function filterAud(a){
+  audState=a;
+  document.querySelectorAll('#collFilter .ftab').forEach(b=>b.classList.toggle('on',b.dataset.aud===a));
+  renderColls();
+  document.getElementById('collections-grid').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('#collFilter .ftab').forEach(b=>b.onclick=()=>{ audState=b.dataset.aud; document.querySelectorAll('#collFilter .ftab').forEach(x=>x.classList.toggle('on',x===b)); renderColls() });
+
+/* ============ RENDER DETAIL ============ */
+function openColl(id, scroll=true){
+  const c=COLLS.find(x=>x.id===id);
+  if(!c) return;
+  const p=PALETTES[c.visual];
+  document.getElementById('detailContent').innerHTML=`
+    <div class="kicker-line">— Collection Detail</div>
+    <div class="detail-hero">
+      <div>
+        <div class="coll-cat">${c.cat}</div>
+        <h2>${c.name}</h2>
+        <p class="lede" style="margin-top:14px;font-size:15.5px">${c.concept}</p>
+        <div class="dh-meta">
+          <span class="chip">${c.count}</span><span class="chip">${c.seg}</span><span class="chip">${c.forWho}</span>
+        </div>
+        <div class="dh-ctas">
+          <button type="button" class="btn-primary" onclick="RFQ.addMany([${c.skus.map(s=>`'${W[s].name.replace(/'/g,"\\'")}'`).join(',')}],'${c.name}')">Add Collection to Tasting <span>→</span></button>
+          <a class="btn-ghost" href="services.html#consultation-form">Book a Tasting</a>
+        </div>
+      </div>
+      <div class="dh-visual ${c.visual}" style="border-radius:18px">${bottleSvg(150,p[0])}${bottleSvg(130,p[1])}${bottleSvg(160,p[2])}${bottleSvg(120,p[0])}</div>
+    </div>
+    <div class="detail-cols">
+      <div class="d-panel">
+        <h4>Why <em>this collection</em></h4>
+        <div class="why-list">${c.why.map(w=>`<span>${w}</span>`).join('')}</div>
+      </div>
+      <div class="d-panel">
+        <h4>Recommended <em>Setup</em></h4>
+        ${c.setups.map(s=>`<div class="setup">
+          <h5>${s.n}<button type="button" class="setup-btn" onclick="RFQ.addMany([${s.skus.map(k=>`'${W[k].name.replace(/'/g,"\\'")}'`).join(',')}],'${s.n}')">Add to Tasting +</button></h5>
+          <ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="d-grid-head">
+      <h3>Wines in <em>this collection</em></h3>
+      <a class="btn-ghost" style="padding:11px 22px;font-size:13px" href="portfolio.html">Xem chi tiết trong Portfolio →</a>
+    </div>
+    <div class="wine-grid">
+      ${c.skus.map(k=>{const w=W[k];return `<div class="wine-card">
+        <div class="wine-img ${w.type}"><div class="wine-score">${w.score}</div><svg width="30" height="112" viewBox="0 0 30 112"><path d="M10 0h10v26c0 7 8 9 8 17v61a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V43c0-8 8-10 8-17V0z" fill="rgba(26,20,16,.82)"/></svg></div>
+        <div class="wine-origin">${w.origin}</div>
+        <div class="wine-name">${w.disp}</div>
+        <div class="wine-subname">${w.sub}</div>
+        <div class="wine-tier"><b>${w.tier}</b></div>
+        <div class="wine-foot">
+          <a class="wine-cta-main" href="portfolio.html">View details</a>
+          <button type="button" class="wine-cta-alt" title="Thêm vào tasting list" onclick="RFQ.add('${w.name.replace(/'/g,"\\'")}')">+</button>
+        </div>
+      </div>`}).join('')}
+    </div>
+    <div class="d-grid-head"><h3>Upgrade &amp; <em>Alternative</em></h3></div>
+    <div class="alt-row">
+      <div class="alt-cell"><b>More accessible alternative</b>Cùng phong cách, phân khúc dễ tiếp cận hơn — hỏi sales để nhận mapping.</div>
+      <div class="alt-cell"><b>Premium upgrade</b>Nâng hạng cho dịp đặc biệt hoặc khách VIP.</div>
+      <div class="alt-cell"><b>Same grape, different region</b>So sánh cùng giống nho từ vùng khác.</div>
+      <div class="alt-cell"><b>Similar pairing use</b>Chai thay thế giữ nguyên vai trò pairing trong menu.</div>
+    </div>
+    <div class="d-grid-head"><h3>Related <em>Services</em></h3></div>
+    <div class="rel-row">${c.rel.map(r=>`<a class="rel-pill" href="${r[1]}">${r[0]} →</a>`).join('')}</div>
+    <div class="d-final">
+      <h3>Need a collection designed around <em>your menu, guests and budget</em>?</h3>
+      <p>Wine Embassy sẽ biên tập một selection riêng cho mô hình của bạn.</p>
+      <a class="btn-light" href="services.html#consultation-form">Request a Custom Selection →</a>
+    </div>`;
+  if(scroll) document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+}
+
+RFQ.render();
+renderColls();
+/* deep-links: #c-btg etc. */
+const hash=location.hash.replace('#','');
+const target=COLLS.find(c=>c.anchor===hash);
+openColl(target?target.id:'btg', !!target);
+if(hash==='for-horeca')filterAud('horeca');
+if(hash==='for-bar')filterAud('bar');
+if(hash==='for-retail')filterAud('retail');
+if(hash==='for-corporate')filterAud('corporate');
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
