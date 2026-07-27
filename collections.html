@@ -283,14 +283,14 @@
       </div>
       <div class="need-card" id="for-retail">
         <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 13h-13L4 7zM8 7a4 4 0 0 1 8 0"/></svg></div>
-        <h4>For Retailers</h4>
+        <h4>For Shops</h4>
         <div class="need-list">
-          <span>Retail Fast-Movers</span>
+          <span>Shop Fast-Movers</span>
           <span>Accessible Premium</span>
           <span>Recognisable Labels</span>
           <span>Seasonal Promotion</span>
         </div>
-        <button type="button" class="need-btn" onclick="filterAud('retail')">View Retail Collections →</button>
+        <button type="button" class="need-btn" onclick="filterAud('retail')">View Shop Collections →</button>
       </div>
       <div class="need-card" id="for-corporate">
         <div class="need-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
@@ -320,7 +320,7 @@
       <button type="button" class="ftab on" data-aud="all">Tất cả</button>
       <button type="button" class="ftab" data-aud="horeca">Restaurants &amp; Hotels</button>
       <button type="button" class="ftab" data-aud="bar">Wine Bars</button>
-      <button type="button" class="ftab" data-aud="retail">Retailers</button>
+      <button type="button" class="ftab" data-aud="retail">Shops</button>
       <button type="button" class="ftab" data-aud="corporate">Corporate &amp; Events</button>
     </div>
     <div class="coll-grid" id="collGrid"></div>
@@ -361,7 +361,7 @@
   <div class="footer-inner">
     <div class="f-brand">
       <a class="logo" href="index.html">Wine <em>Embassy</em></a>
-      <p>Nền tảng rượu vang B2B cho HORECA, retailer, corporate &amp; event tại Việt Nam. Một phần của hệ sinh thái Vier Fine Wines.</p>
+      <p>Nền tảng rượu vang B2B cho HORECA, shop, corporate &amp; event tại Việt Nam. Một phần của hệ sinh thái Vier Fine Wines.</p>
     </div>
     <div class="f-col"><h5>Khám phá</h5>
       <a href="portfolio.html">Portfolio</a><a href="collections.html">Collections</a><a href="services.html">Services</a><a href="our-story.html">Our Story</a>
@@ -446,11 +446,11 @@ const COLLS = [
    ],
    skus:['vs-pinot','primadonna','cloudy-bay','v2','paralupi','villa-sandi','whispering','luis-canas'],
    rel:[['Wine List Consulting','services.html#svc-winelist'],['Staff Training','services.html#svc-training'],['Sample Kit','services.html#svc-sample']]},
-  {id:'fastmovers', anchor:'c-fastmovers', name:'HORECA Fast-Movers', cat:'HORECA · Retail', aud:['horeca','retail'], visual:'v-gold',
+  {id:'fastmovers', anchor:'c-fastmovers', name:'HORECA Fast-Movers', cat:'HORECA · Shop', aud:['horeca','retail'], visual:'v-gold',
    desc:'Sản phẩm dễ tiếp cận, xoay vòng tốt — kèm gợi ý phong cách nhà hàng, món ăn phù hợp và số lượng nhập đề xuất.',
    count:'22 wines', seg:'Entry → Accessible Premium', cta:'Request HORECA Quote',
    concept:'Danh sách "bán được ngay": phân khúc dễ tiếp cận, khả năng xoay vòng đã được chứng minh tại thị trường Việt Nam.',
-   forWho:'Casual dining · Bistro · Hotel F&B · Retailer',
+   forWho:'Casual dining · Bistro · Hotel F&B · Shop',
    why:['Xoay vòng nhanh, ít rủi ro tồn kho','Phân khúc dễ tiếp cận cho số đông thực khách','Phù hợp cả bán chai lẫn bán ly','Có khoảng số lượng nhập đề xuất theo mô hình'],
    setups:[
      {n:'Casual Core (6 SKU)', items:['2 red','2 white','1 sparkling','1 rosé'], skus:['v2','doppio','vs-pinot','primadonna','villa-sandi','whispering']},
@@ -499,7 +499,7 @@ const COLLS = [
    desc:'Thế mạnh của hệ sinh thái Vier Fine Wines — Puglia, Piemonte, Veneto, Sicily; từ Primitivo, Negroamaro đến Nebbiolo.',
    count:'68 wines', seg:'4 vùng · 9 giống nho', cta:'Explore Italian Wines',
    concept:'Khám phá theo vùng (Puglia, Piemonte, Veneto, Sicily) hoặc theo giống nho (Primitivo, Negroamaro, Susumaniello, Barbera, Nebbiolo, Pinot Grigio).',
-   forWho:'Nhà hàng Ý · Fine dining · Wine bar · Retailer',
+   forWho:'Nhà hàng Ý · Fine dining · Wine bar · Shop',
    why:['Quan hệ trực tiếp với nhà vang qua Vier Fine Wines','Câu chuyện vùng đất và gia đình làm vang','Dải sản phẩm đủ từ entry đến Barolo','Kèm tài liệu đào tạo cho đội ngũ'],
    setups:[
      {n:'Trattoria Set', items:['Primitivo','Malvasia','Pinot Grigio','Prosecco'], skus:['v2','12emezzo','vs-pinot','villa-sandi']},
@@ -511,7 +511,7 @@ const COLLS = [
    desc:'Organic certification, sustainable production, boutique winery, single vineyard, old vines và limited vintage.',
    count:'14 wines', seg:'Accessible → Premium', cta:'Discover Boutique Wines',
    concept:'Dành cho wine list muốn khác biệt: những chai có chứng nhận organic hoặc đến từ nhà vang boutique sản lượng nhỏ.',
-   forWho:'Wine bar · Concept restaurant · Retailer cao cấp',
+   forWho:'Wine bar · Concept restaurant · Shop cao cấp',
    why:['Câu chuyện bền vững để kể với khách','Khác biệt hoá wine list khỏi các nhãn đại trà','Old vines & single vineyard có chiều sâu','Sản lượng nhỏ — cảm giác độc quyền'],
    setups:[
      {n:'Green Flight', items:['Organic red','Organic white','Boutique sparkling'], skus:['12emezzo','vs-pinot','villa-sandi']}

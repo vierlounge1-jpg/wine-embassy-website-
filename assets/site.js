@@ -130,15 +130,15 @@
       '<div class="site-footer-grid">' +
         '<div class="site-footer-brand">' +
           '<a class="site-footer-logo" href="index.html">Wine <em>Embassy</em></a>' +
-          '<p>Nhà nhập khẩu &amp; phân phối rượu vang chuyên biệt cho HORECA, retail và doanh nghiệp tại Việt Nam — từ 2012. Vier Fine Wines là dòng premium selection thuộc cùng hệ thống.</p>' +
+          '<p>Nhà nhập khẩu &amp; phân phối rượu vang chuyên biệt cho HORECA, shop và doanh nghiệp tại Việt Nam — từ 2012. Vier Fine Wines là dòng premium selection thuộc cùng hệ thống.</p>' +
           '<form class="site-footer-newsletter"><input type="email" aria-label="Email B2B" placeholder="Email B2B của bạn" required><button type="submit">Subscribe</button></form>' +
           '<div class="site-showrooms">' +
             '<p><b>— Thảo Điền HCMC · Flagship</b><span>12 Nguyễn Văn Hưởng, Thảo Điền, Q.2, TP.HCM<br>Tasting · Showroom · B2B office</span></p>' +
-            '<p><b>— Riverview HCMC</b><span>28 Thái Văn Lung, Bến Nghé, Q.1, TP.HCM<br>Showroom · Retail · Private tasting</span></p>' +
+            '<p><b>— Riverview HCMC</b><span>28 Thái Văn Lung, Bến Nghé, Q.1, TP.HCM<br>Showroom · Shop · Private tasting</span></p>' +
             '<p><b>— Hai Bà Trưng Hà Nội</b><span>45 Hai Bà Trưng, Hoàn Kiếm, Hà Nội<br>Showroom · B2B sales</span></p>' +
           '</div>' +
         '</div>' +
-        '<div class="site-footer-col"><h3>Services</h3><a href="services.html#services">Wine List Consulting</a><a href="services.html#services">Menu Pairing</a><a href="services.html#services">Staff Training</a><a href="services.html#consultation-form">Sample Kit &amp; Tasting</a><a href="services.html#services">Wine Dinner &amp; Event</a><a href="services.html#services">Corporate Gifting</a><a href="portfolio.html">Retail Portfolio</a><a href="services.html#consultation-form">Reorder Support</a></div>' +
+        '<div class="site-footer-col"><h3>Services</h3><a href="services.html#services">Wine List Consulting</a><a href="services.html#services">Menu Pairing</a><a href="services.html#services">Staff Training</a><a href="services.html#consultation-form">Sample Kit &amp; Tasting</a><a href="services.html#services">Wine Dinner &amp; Event</a><a href="services.html#services">Corporate Gifting</a><a href="portfolio.html">Shop Portfolio</a><a href="services.html#consultation-form">Reorder Support</a></div>' +
         '<div class="site-footer-col"><h3>Portfolio</h3><a href="portfolio.html">Tất cả wines</a><a href="portfolio.html">Vang đỏ</a><a href="portfolio.html">Vang trắng</a><a href="portfolio.html">Vang sủi &amp; Champagne</a><a href="portfolio.html">Vang hồng</a><a href="collections.html">Fine &amp; Rare</a><a href="collections.html">Vier Fine Wines</a><a href="collections.html">Collections</a></div>' +
         '<div class="site-footer-col"><h3>Company</h3><a href="our-story.html">About Wine Embassy</a><a href="our-story.html">Stories &amp; Journal</a><a href="our-story.html">Press &amp; Awards</a><a href="services.html#consultation-form">Đặt lịch tư vấn</a><a href="services.html#consultation-form">Trade Application</a><a href="services.html#consultation-form">Contact</a><a href="our-story.html">Careers</a><a href="our-story.html">FAQ</a></div>' +
       '</div>' +
@@ -371,7 +371,7 @@
       { group: 'region', title: 'Vùng trồng / Appellation', hint: 'Region, appellation hoặc sub-region', searchable: true, collapsed: true, options: ['Bordeaux', 'Bourgogne', 'Champagne', 'Rhône', 'Languedoc', 'Puglia', 'Veneto', 'Piemonte', 'Rioja', 'Navarra', 'Tokaj', 'Marlborough'] },
       { group: 'grape', title: 'Giống nho', hint: 'Tìm theo varietal hoặc blend', searchable: true, collapsed: true, options: ['Primitivo', 'Negroamaro', 'Susumaniello', 'Chardonnay', 'Sauvignon Blanc', 'Pinot Grigio', 'Pinot Noir', 'Merlot', 'Cabernet Sauvignon', 'Tempranillo', 'Syrah', 'Furmint', 'Arinto', 'Aglianico'] },
       { group: 'winery', title: 'Nhà sản xuất / Winery', hint: 'Nhà vang và thương hiệu', searchable: true, collapsed: true, options: ['Gosset', 'Varvaglione 1921', 'Les Jamelles', 'Enzo Bartoli', 'Grand Tokaj', 'Luis Cañas', 'Pago de Cirsus', 'Casa Silva', 'Botter', 'Thistledown'] },
-      { group: 'business', title: 'Mục đích sử dụng B2B', hint: 'Lọc theo bối cảnh kinh doanh', collapsed: true, options: ['By-the-glass', 'Food pairing', 'Fine dining', 'Casual dining', 'Hotel minibar', 'Banquet / Wedding', 'Corporate gift', 'Retail shelf', 'Wine tasting', 'Event volume', 'Limited allocation'] },
+      { group: 'business', title: 'Mục đích sử dụng B2B', hint: 'Lọc theo bối cảnh kinh doanh', collapsed: true, options: ['By-the-glass', 'Food pairing', 'Fine dining', 'Casual dining', 'Hotel minibar', 'Banquet / Wedding', 'Corporate gift', 'Shop shelf', 'Wine tasting', 'Event volume', 'Limited allocation'] },
       { group: 'segment', title: 'Phân khúc sản phẩm', hint: 'Không hiển thị giá công khai', segment: true, collapsed: true, options: ['Entry', 'Accessible Premium', 'Premium', 'Fine Wine', 'Fine & Rare'] },
       { group: 'cert', title: 'Chứng nhận / Điểm số', hint: 'Certification, awards và critics', collapsed: true, options: ['Organic', 'Biodynamic', 'Vegan', 'Sustainable', 'Gold Medal', '90+ Points', 'Old Vines', 'Single Vineyard', 'Limited Vintage'] }
     ];

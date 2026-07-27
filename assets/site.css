@@ -350,12 +350,33 @@ body *::selection {
   inset: 0;
   background: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .42) 49%, transparent 62%);
   transform: translateX(-130%);
-  transition: transform .85s ease;
+  transition: none; /* no reverse sweep when the pointer leaves — single reflection only */
   pointer-events: none;
 }
 
 .page-home .wine-card:hover::after,
-.page-inner .wine-card:hover::after { transform: translateX(130%); }
+.page-inner .wine-card:hover::after {
+  transform: translateX(130%);
+  transition: transform .85s ease;
+}
+
+/* collection detail cards: keep a single, clean sweep */
+.page-collections .wine-card::after { display: none; }
+.page-collections .wine-card { overflow: hidden; position: relative; }
+.page-collections .wine-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, .38) 50%, transparent 62%);
+  transform: translateX(-130%);
+  transition: none;
+  pointer-events: none;
+}
+.page-collections .wine-card:hover .wine-img::before {
+  transform: translateX(130%);
+  transition: transform .85s ease;
+}
 
 .site-toast {
   position: fixed;
